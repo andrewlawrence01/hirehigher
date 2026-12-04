@@ -65,7 +65,7 @@ const KINDS = {
     fields: [
       { key: "title", label: "Job title", ph: "Cashier" },
       { key: "company", label: "Company", ph: "Fresh Mart" },
-      { key: "dates", label: "Dates", ph: "Jun 2024 – Aug 2025" },
+      { type: "dates", startLabel: "Start date", endLabel: "End date", currentLabel: "I currently work here" },
       {
         key: "bullets",
         label: "What you did",
@@ -82,7 +82,7 @@ const KINDS = {
     fields: [
       { key: "school", label: "School", ph: "Rexburg High School" },
       { key: "degree", label: "Degree or program", ph: "Diploma" },
-      { key: "dates", label: "Dates", ph: "2020 – 2024" },
+      { type: "dates", startLabel: "Start date", endLabel: "End date (or expected)", currentLabel: "I currently attend here" },
       { key: "details", label: "Details (optional)", ph: "GPA 3.8, Honor Roll", rows: 2 },
     ],
   },
@@ -124,7 +124,30 @@ const lines = (text) =>
     .map((l) => l.replace(/^\s*[-•*]\s*/, "").trim())
     .filter(Boolean);
 
-const hasText = (obj) => Object.values(obj).some((x) => x.trim());
+// "current" is only a checkbox flag, so it doesn't count as text on its own
+const hasText = (obj) =>
+  Object.entries(obj).some(([k, x]) => k !== "current" && typeof x === "string" && x.trim());
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// "2024-06" (from the month picker) becomes "Jun 2024".
+// Anything else (like text typed in a browser with no month picker) is shown as typed.
+function formatMonth(v) {
+  v = (v || "").trim();
+
+  const m = /^(\d{4})-(\d{2})$/.exec(v);
+
+  return m && MONTHS[+m[2] - 1] ? `${MONTHS[+m[2] - 1]} ${m[1]}` : v;
+}
+
+function dateRange(item) {
+  const start = formatMonth(item.start);
+  const end = item.current === "1" ? "Present" : formatMonth(item.end);
+
+  if (start || end) return start && end ? `${start} – ${end}` : start || end;
+
+  return (item.dates || "").trim(); // dates typed in an older version of this page
+}
 
 /* ---------- resume types ---------- */
 
@@ -152,6 +175,60 @@ function applyPreset(id, reset) {
 
 /* ---------- repeatable entries (jobs, schools, projects) ---------- */
 
+// Start / end month pickers plus a "currently here" checkbox
+function buildDates(box, f, data) {
+  const row = add("div", "", box, "two-col");
+
+  const month = (key, text) => {
+    const wrap = add("div", "", row, "field");
+    const label = add("label", text, wrap);
+    const input = document.createElement("input");
+
+    input.type = "month"; // browsers without a month picker fall back to a text box
+    input.placeholder = "Jun 2024";
+    input.dataset.key = key;
+    input.value = data[key] || "";
+
+    label.appendChild(input);
+    return input;
+  };
+
+  const start = month("start", f.startLabel);
+  const end = month("end", f.endLabel);
+
+  const wrap = add("div", "", box, "field");
+  const label = add("label", "", wrap);
+  const current = document.createElement("input");
+
+  current.type = "checkbox";
+  current.dataset.key = "current";
+  current.checked = data.current === "1";
+
+  label.append(current, " " + f.currentLabel);
+
+  // Older saved resumes kept dates as one text line. Keep it until a date is picked.
+  const legacy = document.createElement("input");
+
+  legacy.type = "hidden";
+  legacy.dataset.key = "dates";
+  legacy.value = data.dates || "";
+  box.appendChild(legacy);
+
+  const sync = () => {
+    end.disabled = current.checked;
+    end.min = /^\d{4}-\d{2}$/.test(start.value) ? start.value : "";
+  };
+
+  [start, end, current].forEach((i) =>
+    i.addEventListener("input", () => {
+      legacy.value = "";
+      sync();
+    })
+  );
+
+  sync();
+}
+
 function buildEntry(kind, data = {}) {
   const { fields, noun } = KINDS[kind];
 
@@ -176,6 +253,11 @@ function buildEntry(kind, data = {}) {
   });
 
   fields.forEach((f) => {
+    if (f.type === "dates") {
+      buildDates(box, f, data);
+      return;
+    }
+
     const wrap = add("div", "", box, "field");
     const label = add("label", f.label, wrap);
 
@@ -231,7 +313,10 @@ function collect() {
   Object.entries(KINDS).forEach(([kind, { container }]) => {
     data[kind] = [...el(container).children].map((box) =>
       Object.fromEntries(
-        [...box.querySelectorAll("[data-key]")].map((i) => [i.dataset.key, i.value])
+        [...box.querySelectorAll("[data-key]")].map((i) => [
+          i.dataset.key,
+          i.type === "checkbox" ? (i.checked ? "1" : "") : i.value
+        ])
       )
     );
   });
@@ -302,7 +387,9 @@ function render(v) {
 
         add("strong", j.title.trim() || j.company.trim(), row);
 
-        if (j.dates.trim()) add("span", j.dates.trim(), row, "r-dates");
+        const when = dateRange(j);
+
+        if (when) add("span", when, row, "r-dates");
 
         if (j.title.trim() && j.company.trim()) {
           add("div", j.company.trim(), box, "r-sub");
@@ -328,7 +415,9 @@ function render(v) {
 
         add("strong", s.school.trim() || s.degree.trim(), row);
 
-        if (s.dates.trim()) add("span", s.dates.trim(), row, "r-dates");
+        const when = dateRange(s);
+
+        if (when) add("span", when, row, "r-dates");
 
         if (s.school.trim() && s.degree.trim()) {
           add("div", s.degree.trim(), box, "r-sub");
@@ -482,7 +571,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (action === "remove") {
       const filled = [...box.querySelectorAll("[data-key]")]
-        .some((i) => i.value.trim());
+        .some((i) => i.type !== "checkbox" && i.value.trim());
 
       if (filled && !confirm("Remove this entry?")) return;
 

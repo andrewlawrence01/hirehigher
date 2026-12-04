@@ -189,6 +189,7 @@ label {
 input[type=text],
 input[type=email],
 input[type=tel],
+input[type=month],
 textarea,
 select,
 #search {
