@@ -70,18 +70,9 @@ const chatCard = document.getElementById("chatCard");
 const introFaces = document.getElementById("introFaces");
 const startBtn = document.getElementById("startBtn");
 
-// what each face means (matches how the coach scores answers)
-const FACE_MEANINGS = {
-    1: "Off-topic or very weak answer",
-    2: "Weak, vague, or missing details",
-    3: "Acceptable, but could be stronger",
-    4: "Clear and specific, with good detail",
-    5: "Excellent: relevant, specific, and backed by a real example",
-};
-
-// draw the scale using the same face rows the chat uses
+// draw the scale as label-only tiles
 for (let score = 1; score <= 5; score++) {
-    introFaces.appendChild(createReactionEl(score, FACE_MEANINGS[score]));
+    introFaces.appendChild(createReactionEl(score));
 }
 
 // swap the start screen for the chat
