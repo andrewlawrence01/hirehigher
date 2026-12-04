@@ -1,5 +1,5 @@
 const KEY = "resumeV2";
-const FIELDS = ["name", "email", "phone", "location", "link", "summary", "skills", "accent", "preset"];
+const FIELDS = ["name", "email", "phone", "location", "link", "summary", "skills", "accent", "preset", "template"];
 const SECTIONS = ["summary", "skills", "jobs", "schools", "projects"];
 const DEFAULT_ACCENT = "#0e3a60";
 
@@ -13,14 +13,28 @@ const OLD_ACCENTS = {
   slate: "#333a44"
 };
 
+/* ---------- templates ----------
+   The Template dropdown is built from this list. A template's whole look,
+   including its font, lives in style.css under "#preview.tpl-NAME".
+   To add one: add a line here, then add its rules in style.css. */
+
+const TEMPLATES = {
+  classic: "Classic",
+  modern: "Modern",
+  compact: "Compact",
+  minimal: "Minimal",
+};
+
 /* ---------- resume types ----------
    Each type decides: which sections appear, what order they go in,
-   what each section heading says, and which style it starts with. */
+   and what each section heading says. The look comes from the Template picker.
+   (template below is only used to give resumes saved before the Template
+   picker existed the look they used to have.) */
 
 const PRESETS = {
   professional: {
     template: "classic",
-    hint: "Classic layout. Summary, Experience, Skills, then Education. Best if you have work history.",
+    hint: "Summary, Experience, Skills, then Education. Best if you have work history.",
     order: ["summary", "jobs", "skills", "schools"],
     titles: {
       summary: "Summary",
@@ -33,7 +47,7 @@ const PRESETS = {
 
   student: {
     template: "modern",
-    hint: "Modern layout. Leads with Education and Projects. Best for students and first jobs.",
+    hint: "Leads with Education and Projects. Best for students and first jobs.",
     order: ["summary", "schools", "projects", "skills", "jobs"],
     titles: {
       summary: "Objective",
@@ -46,7 +60,7 @@ const PRESETS = {
 
   changer: {
     template: "compact",
-    hint: "Compact layout. Leads with Skills and Projects so your abilities stand out. Best when switching fields.",
+    hint: "Leads with Skills and Projects so your abilities stand out. Best when switching fields.",
     order: ["summary", "skills", "projects", "jobs", "schools"],
     titles: {
       summary: "Profile",
@@ -177,7 +191,7 @@ function applyPreset(id, reset) {
 
 // Start / end month pickers plus a "currently here" checkbox
 function buildDates(box, f, data) {
-  const row = add("div", "", box, "two-col");
+  const row = add("div", "", box, "two-col date-row");
 
   const month = (key, text) => {
     const wrap = add("div", "", row, "field");
@@ -335,7 +349,8 @@ function render(v) {
   const preset = PRESETS[v.preset] || PRESETS.professional;
   const T = preset.titles;
 
-  preview.className = "tpl-" + preset.template; // the resume type decides the style
+  // The Template picker decides the whole look, font included (see style.css)
+  preview.className = "tpl-" + (TEMPLATES[v.template] ? v.template : "classic");
 
   const jobs = v.show.jobs ? v.jobs.filter(hasText) : [];
   const schools = v.show.schools ? v.schools.filter(hasText) : [];
@@ -496,7 +511,22 @@ function migrateOld() {
   }
 }
 
+function fillSelect(id, labels) {
+  el(id).replaceChildren(
+    ...Object.entries(labels).map(([value, label]) => {
+      const opt = document.createElement("option");
+
+      opt.value = value;
+      opt.textContent = label;
+
+      return opt;
+    })
+  );
+}
+
 function load() {
+  fillSelect("template", TEMPLATES);
+
   let saved = null;
 
   try {
@@ -511,6 +541,13 @@ function load() {
       el(id).value = saved[id];
     }
   });
+
+  // A resume saved before the Template picker existed gets the look its type used to have.
+  if (typeof saved.template !== "string") {
+    el("template").value = (PRESETS[el("preset").value] || PRESETS.professional).template;
+  }
+
+  if (!TEMPLATES[el("template").value]) el("template").value = "classic";
 
   // Convert any older named accent color to a hex color.
   if (OLD_ACCENTS[el("accent").value]) {
@@ -612,6 +649,7 @@ document.addEventListener("DOMContentLoaded", () => {
     FIELDS.forEach((id) => (el(id).value = ""));
 
     el("preset").value = "professional";
+    el("template").value = "classic";
 
     // Reset the color picker to the default navy.
     el("accent").value = DEFAULT_ACCENT;

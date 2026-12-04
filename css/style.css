@@ -2976,3 +2976,40 @@ input[type=month] {
   -webkit-appearance: none;
   appearance: none;
 }
+
+#preset {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 3rem;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--text-color) 50%),
+    linear-gradient(135deg, var(--text-color) 50%, transparent 50%);
+  background-position:
+    calc(100% - 40px) center,
+    calc(100% - 32px) center;
+  background-size: 8px 8px, 8px 8px;
+  background-repeat: no-repeat;
+  cursor: pointer;
+}
+
+/* Each template has its own font */
+#preview h1,
+#preview h2 {
+  font-family: inherit;
+}
+
+#preview.tpl-classic {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+#preview.tpl-modern {
+  font-family: "Nunito", sans-serif;
+}
+
+#preview.tpl-compact {
+  font-family: "Times New Roman", Times, serif;
+}
+
+#preview.tpl-minimal {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}

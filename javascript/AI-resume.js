@@ -138,7 +138,7 @@ function renderReview(r) {
   if (r.scores) {
     const row = el("div", "", out, "rv-scores");
     Object.entries(r.scores).forEach(([k, val]) => {
-      const s = el("div", "", row, "rv-score");
+      const s = el("div", "", row, "rv-score " + scoreClass(val));
       el("strong", String(val), s);
       el("span", k, s);
     });

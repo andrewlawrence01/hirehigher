@@ -41,9 +41,13 @@
                             <p class="hint" id="presetHint"></p>
                         </div>
                     </div>
-                    
+
                     <div class="group">
                         <h3>Look</h3>
+                        <div class="field">
+                            <label for="template">Template</label>
+                            <select id="template"></select>
+                        </div>
                         <div class="field">
                             <label for="accent">Accent color</label>
                             <input type="color" id="accent" value="#0e3a60">
@@ -128,7 +132,8 @@
                         <h3>AI resume review</h3>
                         <div class="field">
                             <label for="jobDesc">Target job description (optional)</label>
-                            <textarea id="jobDesc" rows="4" placeholder="Paste a job posting to get tailored keyword suggestions"></textarea>
+                            <textarea id="jobDesc" rows="4"
+                                placeholder="Paste a job posting to get tailored keyword suggestions"></textarea>
                         </div>
                         <button type="button" class="btn" id="reviewBtn">Review my resume</button>
                         <div id="reviewResults" aria-live="polite"></div>
