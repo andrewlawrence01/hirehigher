@@ -692,8 +692,8 @@ select:focus {
 main>form:has(input[name="theme"]) {
     width: 100%;
     max-width: 800px;
-    margin: 2rem auto;
-    padding: 2rem;
+    margin: 1rem auto;
+    padding: 1rem;
     background: var(--card-background);
     border: 2px solid var(--card-border);
     border-radius: 20px;
