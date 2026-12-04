@@ -2830,12 +2830,13 @@ html[data-theme="red-black"] .auth-page .signin-prompt p {
   transform: translateX(-50%);
   z-index: 1000;
   padding: 12px 20px;
-  border: 0;
+  border: 2px solid var(--primary-color);
   border-radius: 999px;
-  background: #0e3a60;
-  color: #fff;
+  background: var(--card-background);
+  color: var(--text-color);
   font: inherit;
-  font-weight: 600;
+  font-family: var(--font-body);
+  font-weight: 700;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
   cursor: pointer;
   animation: jumpBtnUp 0.25s ease-out;
@@ -2845,7 +2846,7 @@ html[data-theme="red-black"] .auth-page .signin-prompt p {
 #jumpBtn[data-mode="back"] {
   top: calc(12px + env(safe-area-inset-top, 0px));
   bottom: auto;
-  background: #333a44;
+  border-color: var(--border-top-color);
   animation: jumpBtnDown 0.25s ease-out;
 }
 
