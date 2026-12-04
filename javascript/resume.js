@@ -549,5 +549,86 @@ document.addEventListener("DOMContentLoaded", () => {
     document.title = originalTitle;
   });
 
+  /* ---------- floating "see your resume" / "back to editing" button ---------- */
+  // Only used when the layout is stacked (mobile): the preview sits below the form.
+
+  const jumpBtn = document.createElement("button");
+  jumpBtn.type = "button";
+  jumpBtn.id = "jumpBtn";
+  jumpBtn.hidden = true;
+  document.body.appendChild(jumpBtn);
+
+  let edited = false; // true once the person has typed since they last looked at the preview
+
+  const isStacked = () =>
+    preview.getBoundingClientRect().top >= form.getBoundingClientRect().bottom - 1;
+
+  const previewInView = () => {
+    const r = preview.getBoundingClientRect();
+    return r.top < window.innerHeight * 0.5 && r.bottom > 0;
+  };
+
+  function setMode(mode) {
+    if (jumpBtn.dataset.mode !== mode) {
+      jumpBtn.dataset.mode = mode;
+      jumpBtn.textContent =
+        mode === "back" ? "Back to editing \u2191" : "Click me to see your resume \u2193";
+    }
+
+    jumpBtn.hidden = false;
+  }
+
+  function refreshJump() {
+    if (!isStacked()) {
+      jumpBtn.hidden = true;
+    } else if (previewInView()) {
+      setMode("back");
+    } else if (edited) {
+      setMode("see");
+    } else {
+      jumpBtn.hidden = true;
+    }
+  }
+
+  form.addEventListener("input", () => {
+    edited = true;
+    refreshJump();
+  });
+
+  // Lift the button above the on-screen keyboard. The keyboard covers fixed
+  // elements on phones, so measure the visible area with visualViewport.
+  function positionJump() {
+    const vv = window.visualViewport;
+
+    if (!vv) return;
+
+    const covered = document.documentElement.clientHeight - (vv.offsetTop + vv.height);
+
+    if (covered > 1) jumpBtn.style.setProperty("--kb", covered + "px");
+    else jumpBtn.style.removeProperty("--kb");
+  }
+
+  function syncJump() {
+    positionJump();
+    refreshJump();
+  }
+
+  window.addEventListener("scroll", syncJump, { passive: true });
+  window.addEventListener("resize", syncJump);
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", syncJump);
+    window.visualViewport.addEventListener("scroll", syncJump);
+  }
+
+  jumpBtn.addEventListener("click", () => {
+    if (jumpBtn.dataset.mode === "back") {
+      form.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      edited = false;
+      preview.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
   update();
 });
