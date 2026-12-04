@@ -671,8 +671,14 @@ select:focus {
         border: none;
         border-radius: 0;
         box-shadow: none;
-        padding: 0;
+        aspect-ratio: auto;
         min-height: 0;
+
+        /* Margins live on the resume now, repeated on every page.
+           !important so the Compact template's padding doesn't override it. */
+        padding: 0.6in 0.7in !important;
+        -webkit-box-decoration-break: clone;
+        box-decoration-break: clone;
     }
 }
 
