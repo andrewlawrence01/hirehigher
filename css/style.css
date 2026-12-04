@@ -2991,3 +2991,25 @@ input[type=month] {
   background-repeat: no-repeat;
   cursor: pointer;
 }
+
+/* Each template has its own font */
+#preview h1,
+#preview h2 {
+  font-family: inherit;
+}
+
+#preview.tpl-classic {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+#preview.tpl-modern {
+  font-family: "Nunito", sans-serif;
+}
+
+#preview.tpl-compact {
+  font-family: "Times New Roman", Times, serif;
+}
+
+#preview.tpl-minimal {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
