@@ -13,6 +13,9 @@
     <script src="../javascript/chatbot.js" defer></script>
     <script type="module" src="../javascript/firebase.js"></script>
     <style>
+        /* makes the hidden attribute win over any display rule on .card */
+        [hidden] { display: none !important; }
+
         .chat-log { display: flex; flex-direction: column; gap: 10px; max-height: 420px; overflow-y: auto; padding: 4px 0; }
         .msg { padding: 10px 14px; border-radius: 12px; max-width: 85%; white-space: pre-wrap; line-height: 1.4; }
         .msg.coach { align-self: flex-start; background: rgba(128, 128, 128, 0.18); }
@@ -22,6 +25,18 @@
         .chat-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
         .chat-row .btn { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .chat-row input[type="checkbox"] { width: 18px; height: 18px; flex: none; cursor: pointer; }
+
+        /* start screen */
+        .intro-card h2 { margin-top: 0; }
+        .intro-card p { line-height: 1.5; }
+        .intro-faces { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 16px; }
+        .intro-goal { padding: 10px 14px; border-radius: 12px; background: rgba(80, 130, 255, 0.15); }
+        .intro-card .btn { margin-top: 8px; }
+
+        /* face rows (used by the start screen and the chat) */
+        .reaction { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 10px; background: rgba(128, 128, 128, 0.12); align-self: flex-start; }
+        .reaction-face { font-size: 1.5rem; line-height: 1; }
+        .reaction-text { font-size: 0.9rem; }
     </style>
 </head>
 <body>
@@ -33,6 +48,7 @@
             <p>Tell the coach what job you're interviewing for, then answer its questions one at a time.</p>
         </div>
         <div class="tool chat-layout">
+            <!-- past chats: unchanged -->
             <div class="card history-card">
                 <h2>Past chats</h2>
                 <button type="button" class="btn" id="newChatBtn">+ New chat</button>
@@ -44,7 +60,21 @@
                 <div id="chatList"></div>
             </div>
 
-            <div class="card chat-card">
+            <!-- start screen: shown first -->
+            <div class="card intro-card" id="introCard">
+                <h2>Welcome to your interview practice</h2>
+                <p>This AI coach plays the interviewer. Tell it the job you're applying for, and it will ask you realistic interview questions one at a time. After each answer, it rates you with a face and gives you a quick tip to improve.</p>
+
+                <h3>The rating scale</h3>
+                <div class="intro-faces" id="introFaces"></div>
+
+                <p class="intro-goal"><strong>Your goal:</strong> earn the 😄 <strong>Great</strong> face. Give answers that are relevant, specific, and backed by a real example.</p>
+
+                <button type="button" class="btn" id="startBtn">Start now</button>
+            </div>
+
+            <!-- chat: hidden until Start now (or a past chat) is clicked -->
+            <div class="card chat-card" id="chatCard" hidden>
                 <div class="chat-log" id="chatLog" aria-live="polite"></div>
                 <div class="chat-input">
                     <textarea id="chatInput" rows="2" placeholder="Type here and press Enter to send"></textarea>
