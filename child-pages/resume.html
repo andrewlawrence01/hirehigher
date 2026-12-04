@@ -123,7 +123,15 @@
                         <label><input type="checkbox" id="show-projects" checked> Projects</label>
                     </div>
 
-
+                    <div class="group">
+                        <h3>AI resume review</h3>
+                        <div class="field">
+                            <label for="jobDesc">Target job description (optional)</label>
+                            <textarea id="jobDesc" rows="4" placeholder="Paste a job posting to get tailored keyword suggestions"></textarea>
+                        </div>
+                        <button type="button" class="btn" id="reviewBtn">Review my resume</button>
+                        <div id="reviewResults" aria-live="polite"></div>
+                    </div>
 
                     <div class="controls">
                         <button type="button" class="btn" id="printBtn">Print or save as PDF</button>
