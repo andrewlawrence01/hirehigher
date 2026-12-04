@@ -33,7 +33,7 @@
   flex: 1 1 80px;
   padding: 0.5rem 0.6rem;
   text-align: center;
-  border: 3px solid var(--score-color);
+  border: 3px solid black;
   border-radius: 10px;
   background: color-mix(in srgb, var(--score-color) 18%, transparent);
 }
