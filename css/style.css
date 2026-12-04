@@ -2958,3 +2958,21 @@ main.about-page .about-section:first-child h2 {
     box-sizing: border-box;
     transition: color 0.2s ease;
 }
+
+/* Start / end date pickers: always side by side, even on narrow phones */
+.date-row {
+  grid-template-columns: 1fr 1fr;
+}
+
+.date-row .field {
+  min-width: 0;
+}
+
+input[type=month] {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  padding: .7rem .75rem;
+  -webkit-appearance: none;
+  appearance: none;
+}
