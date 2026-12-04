@@ -122,6 +122,14 @@ function el(tag, text, parent, cls) {
   return n;
 }
 
+function scoreClass(n) {
+  n = Number(n);
+
+  if (n >= 80) return "rv-good";
+  if (n >= 60) return "rv-ok";
+  return "rv-low";
+}
+
 function renderReview(r) {
   out.replaceChildren();
 
