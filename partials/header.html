@@ -1,21 +1,25 @@
 <header>
 
+    <!-- Logo links to Home -->
     <a href="{{root}}index.html">
-        <img src="{{root}}images/HireHigher.png" alt="Logo for Hire Higher" class="logo">
+        <img src="{{root}}images/HireHigher.png" alt="Hire Higher Home" class="logo">
     </a>
 
+    <!-- Main navigation -->
     <nav>
-        <a href="{{root}}index.html">Home</a>
+        <a href="{{root}}index.html" class="desktop-home-link">Home</a>
         <a href="{{root}}child-pages/resume.html">Build Resume</a>
         <a href="{{root}}child-pages/chatbot.html">Practice Interviews</a>
         <a href="{{root}}child-pages/jobposting.html">View Job Postings</a>
-        <a href="{{root}}signin.html">Sign In</a>
+        <a href="{{root}}signin.html" class="desktop-signin">Sign In</a>
     </nav>
 
+    <!-- Hamburger menu -->
     <aside id="hamburger-menu" aria-label="Menu">
         <button type="button" id="menu-close" aria-label="Close menu">&times;</button>
         <h2 id="menu-title">Menu</h2>
-        <br>
+
+        <a href="{{root}}signin.html" class="mobile-signin">Sign In</a>
         <a href="{{root}}child-pages/theme.html">Theme</a>
         <a href="{{root}}child-pages/profile.html">Profile</a>
         <a href="{{root}}child-pages/help.html">Help</a>
@@ -29,6 +33,5 @@
     </button>
 
     <div id="menu-backdrop"></div>
-
 
 </header>
