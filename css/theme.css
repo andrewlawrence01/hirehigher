@@ -9,7 +9,11 @@
     --placeholder-color: #6b879d;
     --gray-color: #444444;
     --font-body: "Nunito", sans-serif;
+
+    /* Heading color for the default light theme */
+    --heading-color: #0e3a60;
 }
+
 :root[data-theme="dark"] {
     color-scheme: dark;
     --primary-color: #4aa3f5;
@@ -20,6 +24,9 @@
     --card-border: #2a6aa3;
     --placeholder-color: #8fa5b8;
     --gray-color: #000000;
+
+    /* White heading for dark theme */
+    --heading-color: #ffffff;
 }
 
 :root[data-theme="sunset"] {
@@ -32,6 +39,9 @@
     --card-border: #ffc9a0;
     --placeholder-color: #a77b5f;
     --gray-color: #4a2a15;
+
+    /* Dark brown heading for light theme */
+    --heading-color: #8a3a0c;
 }
 
 :root[data-theme="forest"] {
@@ -45,6 +55,9 @@
     --card-border: #25523a;
     --placeholder-color: #7fa38b;
     --gray-color: #040a06;
+
+    /* White heading for dark theme */
+    --heading-color: #ffffff;
 }
 
 :root[data-theme="grape"] {
@@ -58,6 +71,9 @@
     --card-border: #5b3a8f;
     --placeholder-color: #a894c4;
     --gray-color: #0d0714;
+
+    /* White heading for dark theme */
+    --heading-color: #ffffff;
 }
 
 :root[data-theme="pink"] {
@@ -70,6 +86,9 @@
     --card-border: #ffb8d9;
     --placeholder-color: #b07a96;
     --gray-color: #5a1c3c;
+
+    /* Dark magenta heading for light theme */
+    --heading-color: #9c1d5a;
 }
 
 :root[data-theme="neon"] {
@@ -83,23 +102,23 @@
     --card-border: #0f6f7d;
     --placeholder-color: #6fa3ad;
     --gray-color: #000000;
-}
 
+    /* White heading for dark theme */
+    --heading-color: #ffffff;
+}
 
 :root[data-theme="red-black"] {
     color-scheme: dark;
-
     --primary-color: #e50925;
     --secondary-color: #ff4d5a;
-
     --text-color: #f5f5f5;
     --background-color: #0a0a0a;
-
     --border-top-color: #b31225;
-
     --card-background: #171717;
     --card-border: #383838;
-
     --placeholder-color: #999999;
     --gray-color: #000000;
+
+    /* White heading for dark theme */
+    --heading-color: #ffffff;
 }

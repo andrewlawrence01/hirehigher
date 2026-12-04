@@ -217,43 +217,167 @@ select:focus {
     margin-bottom: 1rem;
 }
 
-/* Job search */
-#searchForm {
-    width: min(90%, 700px);
+
+/* =========================================
+   REMOTE JOBS PAGE
+========================================= */
+
+#search-jobs {
     display: flex;
-    gap: .75rem;
-    margin: 0 auto;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    gap: 0;
+    text-align: center;
+}
+
+/* Main heading */
+#search-jobs h1 {
+    width: 100%;
+    margin: 0 0 30px;
+    color: var(--heading-color);
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    font-weight: 800;
+    text-align: center;
+    transition: color 0.2s ease;
+}
+
+/* Search form */
+#searchForm {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 18px;
+
+    width: min(90%, 850px);
+    max-width: 850px;
+    margin: 0 auto 30px;
+}
+
+/* Search input */
+#searchForm input,
+#searchForm input#search {
+    flex: 1;
+    min-width: 0;
+    min-height: 64px;
+    padding: 14px 20px;
+
+    background: var(--background-color);
+    color: var(--text-color);
+    border: 3px solid var(--border-top-color);
+    border-radius: 999px;
+
+    font: 1rem var(--font-body);
+}
+
+#searchForm input::placeholder {
+    color: var(--placeholder-color);
+    opacity: 1;
+}
+
+#searchForm input:focus {
+    border-color: var(--secondary-color);
+    outline: none;
 }
 
 #searchForm button {
-    padding: 0 1.5rem;
+    flex-shrink: 0;
+    min-height: 64px;
+    padding: 0 2rem;
     border: 3px solid var(--border-top-color);
     border-radius: 999px;
     background: var(--secondary-color);
-    color: #000;
+    color: #000000;
     font: 800 1rem var(--font-body);
     cursor: pointer;
     box-shadow: 0 4px 0 var(--border-top-color);
+    transition: transform .15s,
+                box-shadow .15s,
+                background-color .2s,
+                color .2s;
 }
 
+#searchForm button:hover {
+    transform: translateY(-2px);
+}
+
+#searchForm button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 var(--border-top-color);
+}
+
+/* Source disclaimer */
+#search-jobs .source-note {
+    width: 100%;
+    margin: 15px auto 40px;
+    color: var(--text-color);
+    text-align: center;
+}
+
+/* Job results */
 #results {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
+    align-items: stretch;
     gap: 1.5rem;
     width: 100%;
 }
 
-.job-card {
+/* Individual job cards */
+#results .job-card {
     width: 100%;
     max-width: 350px;
+    padding: 1.5rem;
+
+    background: var(--card-background);
+    color: var(--text-color);
+    border: 2px solid var(--card-border);
+    border-radius: 20px;
+
     text-align: center;
-    transition: transform .15s;
+    transition: transform .15s,
+                background-color .2s,
+                border-color .2s;
 }
 
-.job-card a {
+#results .job-card h3 {
+    color: var(--primary-color);
+}
+
+#results .job-card p {
+    color: var(--text-color);
+}
+
+#results .job-card a {
     color: var(--primary-color);
     font-weight: 800;
+}
+
+#results .job-card a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    #search-jobs h1 {
+        font-size: 2.3rem;
+    }
+
+    #searchForm {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    #searchForm input,
+    #searchForm button {
+        width: 100%;
+    }
+
+    #results .job-card {
+        max-width: 100%;
+    }
 }
 
 /* Tool pages (resume + interview practice) */
