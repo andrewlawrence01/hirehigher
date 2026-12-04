@@ -1,7 +1,7 @@
 /* ---------- Results container ---------- */
 
 #reviewResults {
-  --rv-line: color-mix(in srgb, currentColor 40%, transparent);
+  --rv-line: color-mix(in srgb, currentColor 55%, transparent);
   --rv-fill: color-mix(in srgb, currentColor 6%, transparent);
   --rv-fill-strong: color-mix(in srgb, currentColor 12%, transparent);
 
@@ -28,12 +28,29 @@
 }
 
 .rv-score {
+  --score-color: #d97706;
+
   flex: 1 1 80px;
   padding: 0.5rem 0.6rem;
   text-align: center;
-  border: 2px solid var(--rv-line);
+  border: 3px solid var(--score-color);
   border-radius: 10px;
-  background: var(--rv-fill);
+  background: color-mix(in srgb, var(--score-color) 18%, transparent);
+}
+
+/* 80 and up */
+.rv-good {
+  --score-color: #16a34a;
+}
+
+/* 60 to 79 */
+.rv-ok {
+  --score-color: #d97706;
+}
+
+/* below 60 */
+.rv-low {
+  --score-color: #dc2626;
 }
 
 .rv-score strong {
