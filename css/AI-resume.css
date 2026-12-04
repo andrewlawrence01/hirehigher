@@ -1,0 +1,18 @@
+#reviewResults { margin-top: 1rem; }
+#reviewResults h4 { margin: 1rem 0 .4rem; }
+.rv-summary { margin: .5rem 0; line-height: 1.5; }
+
+.rv-scores { display: flex; flex-wrap: wrap; gap: .5rem; margin: .75rem 0; }
+.rv-score { flex: 1 1 80px; border: 1px solid rgba(255,255,255,.25); border-radius: 10px; padding: .5rem .6rem; text-align: center; }
+.rv-score strong { display: block; font-size: 1.3rem; }
+.rv-score span { font-size: .75rem; text-transform: capitalize; opacity: .8; }
+
+.rv-card { border: 1px solid rgba(255,255,255,.25); border-radius: 12px; padding: .9rem 1rem; margin-top: .9rem; background: rgba(255,255,255,.04); }
+.rv-card p { margin: .4rem 0; line-height: 1.45; }
+.rv-tag { display: inline-block; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: .15rem .55rem; border-radius: 999px; background: rgba(255,255,255,.15); }
+.rv-issue { font-weight: 600; }
+.rv-old { text-decoration: line-through; opacity: .6; padding-left: .7rem; border-left: 3px solid rgba(255,255,255,.25); }
+.rv-new { padding: .5rem .7rem; border-left: 3px solid #ff66cc; background: rgba(255,255,255,.07); border-radius: 0 8px 8px 0; }
+.rv-reason { font-size: .85rem; font-style: italic; opacity: .85; }
+.rv-warn { font-size: .85rem; color: #fbbf24; }
+.rv-actions { display: flex; gap: .6rem; margin-top: .7rem; }
