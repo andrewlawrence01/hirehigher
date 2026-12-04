@@ -13,9 +13,6 @@
     <script src="../javascript/chatbot.js" defer></script>
     <script type="module" src="../javascript/firebase.js"></script>
     <style>
-        /* makes the hidden attribute win over any display rule on .card */
-        [hidden] { display: none !important; }
-
         .chat-log { display: flex; flex-direction: column; gap: 10px; max-height: 420px; overflow-y: auto; padding: 4px 0; }
         .msg { padding: 10px 14px; border-radius: 12px; max-width: 85%; white-space: pre-wrap; line-height: 1.4; }
         .msg.coach { align-self: flex-start; background: rgba(128, 128, 128, 0.18); }
@@ -25,22 +22,6 @@
         .chat-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
         .chat-row .btn { flex: 1; text-align: left; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
         .chat-row input[type="checkbox"] { width: 18px; height: 18px; flex: none; cursor: pointer; }
-
-        /* start screen */
-        .intro-card { text-align: center; }
-        .intro-card h2 { margin-top: 0; }
-        .intro-card p { line-height: 1.5; max-width: 560px; margin-left: auto; margin-right: auto; }
-        .intro-faces { display: grid; grid-template-columns: repeat(5, 1fr); grid-auto-rows: 1fr; align-items: stretch; gap: 12px; max-width: 560px; margin: 12px auto 18px; }
-        .intro-faces .reaction { flex-direction: column; justify-content: center; align-items: center; align-self: stretch; min-height: 110px; box-sizing: border-box; padding: 10px 6px; gap: 8px; border-radius: 14px; text-align: center; background: rgba(128, 128, 128, 0.15); border: 1px solid rgba(128, 128, 128, 0.3); }
-        @media (max-width: 520px) { .intro-faces { grid-template-columns: repeat(3, 1fr); } }
-        .intro-faces .reaction-face { font-size: 2.4rem; }
-        .intro-faces .reaction-text { font-size: 0.9rem; font-weight: 600; }
-        .intro-goal { width: 100%; box-sizing: border-box; margin: 0 0 16px; padding: 16px 18px; border-radius: 12px; background: rgba(80, 130, 255, 0.18); font-size: 1.05rem; text-align: center; max-width: none !important; }
-
-        /* face rows (used by the start screen and the chat) */
-        .reaction { display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 10px; background: rgba(128, 128, 128, 0.12); align-self: flex-start; }
-        .reaction-face { font-size: 1.5rem; line-height: 1; }
-        .reaction-text { font-size: 0.9rem; }
     </style>
 </head>
 <body>

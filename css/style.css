@@ -1066,13 +1066,96 @@ main>form:has(input[name="theme"]) button[type="submit"]:active {
 .tool.chat-layout {
     grid-template-columns: 260px 1fr;
     gap: 1.5rem;
-    align-items: start;
+    align-items: stretch; /* history card matches the height of the chat/intro card */
 }
 
 .history-card {
     display: flex;
     flex-direction: column;
     gap: .75rem;
+}
+
+.history-card .btn {
+    width: 100%;
+}
+
+.history-card #selectActions {
+    flex-direction: column;
+    gap: .75rem;
+}
+
+.history-card #chatList {
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+}
+
+.chat-row .btn {
+    width: 100%;
+    min-width: 0;
+}
+
+/* make the hidden attribute win over display rules (start screen / chat swap) */
+[hidden] {
+    display: none !important;
+}
+
+/* Start screen */
+.intro-card {
+    text-align: center;
+}
+
+.intro-card p {
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.intro-faces {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 12px;
+    max-width: 560px;
+    margin: 12px auto 18px;
+}
+
+.intro-faces .reaction {
+    flex-direction: column;
+    justify-content: center;
+    align-self: stretch;
+    min-height: 110px;
+    margin: 0;
+    padding: 10px 6px;
+    gap: 8px;
+    text-align: center;
+    background: rgba(128, 128, 128, .15);
+    border: 1px solid rgba(128, 128, 128, .3);
+    border-radius: 14px;
+}
+
+.intro-faces .reaction-face {
+    font-size: 2.4rem;
+    line-height: 1;
+}
+
+.intro-faces .reaction-text {
+    font-size: .9rem;
+}
+
+.intro-goal {
+    max-width: none !important;
+    margin: 0 0 16px;
+    padding: 16px 18px;
+    border-radius: 12px;
+    background: rgba(80, 130, 255, .18);
+    font-size: 1.05rem;
+}
+
+@media (max-width: 520px) {
+    .intro-faces {
+        grid-template-columns: repeat(3, 1fr);
+    }
 }
 
 .history-card h2 {
