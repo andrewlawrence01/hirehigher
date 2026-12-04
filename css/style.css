@@ -2702,7 +2702,7 @@ html[data-theme="red-black"] .auth-page .signin-prompt p {
 #jumpBtn {
   position: fixed;
   left: 50%;
-  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(16px + var(--kb, env(safe-area-inset-bottom, 0px)));
   transform: translateX(-50%);
   z-index: 1000;
   padding: 12px 20px;
@@ -2714,19 +2714,28 @@ html[data-theme="red-black"] .auth-page .signin-prompt p {
   font-weight: 600;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
   cursor: pointer;
-  animation: jumpBtnPop 0.25s ease-out;
+  animation: jumpBtnUp 0.25s ease-out;
 }
 
+/* "Back to editing" sits at the top of the screen instead */
 #jumpBtn[data-mode="back"] {
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  bottom: auto;
   background: #333a44;
+  animation: jumpBtnDown 0.25s ease-out;
 }
 
 #jumpBtn[hidden] {
   display: none;
 }
 
-@keyframes jumpBtnPop {
+@keyframes jumpBtnUp {
   from { opacity: 0; transform: translate(-50%, 10px); }
+  to   { opacity: 1; transform: translate(-50%, 0); }
+}
+
+@keyframes jumpBtnDown {
+  from { opacity: 0; transform: translate(-50%, -10px); }
   to   { opacity: 1; transform: translate(-50%, 0); }
 }
 

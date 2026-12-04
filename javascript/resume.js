@@ -595,8 +595,31 @@ document.addEventListener("DOMContentLoaded", () => {
     refreshJump();
   });
 
-  window.addEventListener("scroll", refreshJump, { passive: true });
-  window.addEventListener("resize", refreshJump);
+  // Lift the button above the on-screen keyboard. The keyboard covers fixed
+  // elements on phones, so measure the visible area with visualViewport.
+  function positionJump() {
+    const vv = window.visualViewport;
+
+    if (!vv) return;
+
+    const covered = document.documentElement.clientHeight - (vv.offsetTop + vv.height);
+
+    if (covered > 1) jumpBtn.style.setProperty("--kb", covered + "px");
+    else jumpBtn.style.removeProperty("--kb");
+  }
+
+  function syncJump() {
+    positionJump();
+    refreshJump();
+  }
+
+  window.addEventListener("scroll", syncJump, { passive: true });
+  window.addEventListener("resize", syncJump);
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", syncJump);
+    window.visualViewport.addEventListener("scroll", syncJump);
+  }
 
   jumpBtn.addEventListener("click", () => {
     if (jumpBtn.dataset.mode === "back") {
