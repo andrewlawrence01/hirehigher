@@ -138,7 +138,7 @@ header nav a:hover {
     header nav a {
         white-space: nowrap;
         text-align: center;
-        font-size: clamp(.65rem, 2vw, .95rem);
+        font-size: clamp(1rem, 2.5vw, 1.5rem);
         padding: .4rem .1rem;
     }
 
