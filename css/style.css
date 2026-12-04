@@ -2889,7 +2889,7 @@ main > h1 {
     line-height: 1.2;
     text-align: center;
     padding: 5px;
-    margin: 0 0 20px;
+    margin: 0 0 10px;
     box-sizing: border-box;
     transition: color 0.2s ease;
 }
