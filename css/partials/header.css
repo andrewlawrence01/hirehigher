@@ -110,42 +110,35 @@ header nav a:hover {
 /* Mobile navigation */
 @media (max-width: 900px) {
     header {
-        display: grid;
-        grid-template-columns: 1fr auto;
+        display: flex;
+        flex-direction: row;
         align-items: center;
-        gap: .75rem;
+        justify-content: space-between;
+        gap: .5rem;
     }
 
     header > a {
-        grid-column: 1;
-        grid-row: 1;
+        flex: 0 0 auto;
     }
 
     header .logo {
-        max-width: 140px;
-    }
-
-    #hamburger {
-        display: block;
-        grid-column: 2;
-        grid-row: 1;
-        justify-self: end;
+        max-width: 110px;
     }
 
     header nav {
-        grid-column: 1 / -1;
-        grid-row: 2;
-        width: 100%;
         display: flex;
-        flex-wrap: nowrap;
-        justify-content: space-between;
+        flex: 1 1 auto;
+        justify-content: center;
         align-items: center;
-        gap: .25rem;
+        flex-wrap: nowrap;
+        gap: clamp(.25rem, 1.5vw, .75rem);
+        min-width: 0;
     }
 
     header nav a {
-        font-size: clamp(.65rem, 2.5vw, .9rem);
+        white-space: nowrap;
         text-align: center;
+        font-size: clamp(.55rem, 1.8vw, .85rem);
         padding: .4rem .1rem;
     }
 
@@ -156,6 +149,11 @@ header nav a:hover {
 
     .mobile-signin {
         display: block;
+    }
+
+    #hamburger {
+        display: block;
+        flex: 0 0 auto;
     }
 
     #hamburger-menu {
