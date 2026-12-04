@@ -1,97 +1,117 @@
+/* ---------- Results container ---------- */
+
 #reviewResults {
-    margin-top: 1rem;
+  --rv-line: color-mix(in srgb, currentColor 40%, transparent);
+  --rv-fill: color-mix(in srgb, currentColor 6%, transparent);
+  --rv-fill-strong: color-mix(in srgb, currentColor 12%, transparent);
+
+  margin-top: 1rem;
 }
 
 #reviewResults h4 {
-    margin: 1rem 0 .4rem;
+  margin: 1rem 0 0.4rem;
 }
 
 .rv-summary {
-    margin: .5rem 0;
-    line-height: 1.5;
+  margin: 0.5rem 0;
+  line-height: 1.5;
 }
 
+
+/* ---------- Score boxes ---------- */
+
 .rv-scores {
-    display: flex;
-    flex-wrap: wrap;
-    gap: .5rem;
-    margin: .75rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
 }
 
 .rv-score {
-    flex: 1 1 80px;
-    border: 1px solid rgba(255, 255, 255, .25);
-    border-radius: 10px;
-    padding: .5rem .6rem;
-    text-align: center;
+  flex: 1 1 80px;
+  padding: 0.5rem 0.6rem;
+  text-align: center;
+  border: 2px solid var(--rv-line);
+  border-radius: 10px;
+  background: var(--rv-fill);
 }
 
 .rv-score strong {
-    display: block;
-    font-size: 1.3rem;
+  display: block;
+  font-size: 1.3rem;
 }
 
 .rv-score span {
-    font-size: .75rem;
-    text-transform: capitalize;
-    opacity: .8;
+  font-size: 0.75rem;
+  text-transform: capitalize;
+  opacity: 0.85;
 }
 
+
+/* ---------- Suggestion cards ---------- */
+
 .rv-card {
-    border: 1px solid rgba(255, 255, 255, .25);
-    border-radius: 12px;
-    padding: .9rem 1rem;
-    margin-top: .9rem;
-    background: rgba(255, 255, 255, .04);
+  margin-top: 0.9rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid var(--rv-line);
+  border-radius: 12px;
+  background: var(--rv-fill);
 }
 
 .rv-card p {
-    margin: .4rem 0;
-    line-height: 1.45;
+  margin: 0.4rem 0;
+  line-height: 1.45;
 }
 
 .rv-tag {
-    display: inline-block;
-    font-size: .7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: .06em;
-    padding: .15rem .55rem;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, .15);
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-radius: 999px;
+  background: var(--rv-fill-strong);
 }
 
 .rv-issue {
-    font-weight: 600;
+  font-weight: 600;
 }
 
+
+/* ---------- Original vs. rewrite ---------- */
+
 .rv-old {
-    text-decoration: line-through;
-    opacity: .6;
-    padding-left: .7rem;
-    border-left: 3px solid rgba(255, 255, 255, .25);
+  padding-left: 0.7rem;
+  text-decoration: line-through;
+  border-left: 3px solid var(--rv-line);
+  opacity: 0.65;
 }
 
 .rv-new {
-    padding: .5rem .7rem;
-    border-left: 3px solid #ff66cc;
-    background: rgba(255, 255, 255, .07);
-    border-radius: 0 8px 8px 0;
+  padding: 0.5rem 0.7rem;
+  border-left: 3px solid #d63fa4;
+  border-radius: 0 8px 8px 0;
+  background: var(--rv-fill-strong);
 }
 
 .rv-reason {
-    font-size: .85rem;
-    font-style: italic;
-    opacity: .85;
+  font-size: 0.85rem;
+  font-style: italic;
+  opacity: 0.85;
 }
 
 .rv-warn {
-    font-size: .85rem;
-    color: #fbbf24;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #d97706;
 }
 
+
+/* ---------- Accept / Dismiss buttons ---------- */
+
 .rv-actions {
-    display: flex;
-    gap: .6rem;
-    margin-top: .7rem;
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.7rem;
 }
