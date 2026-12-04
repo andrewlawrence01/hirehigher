@@ -33,6 +33,22 @@
         .intro-faces .reaction-text { font-size: .9rem; }
         .intro-goal { max-width: none !important; margin: 0 0 16px; padding: 16px 18px; border-radius: 12px; background: rgba(80, 130, 255, .18); font-size: 1.05rem; }
         @media (max-width: 520px) { .intro-faces { grid-template-columns: repeat(3, 1fr); } }
+
+        /* past chats card (self-contained, so style.css doesn't need changes) */
+        .tool.chat-layout { align-items: stretch; }
+        .history-card .btn { width: 100%; }
+        .history-card #selectActions { flex-direction: column; gap: .75rem; }
+        .history-card #chatList { flex: 1; min-height: 0; max-height: none; }
+        .chat-row .btn { width: 100%; min-width: 0; }
+
+        /* small screens: buttons side by side */
+        @media (max-width: 800px) {
+            .history-card { flex-direction: row; flex-wrap: wrap; align-items: stretch; gap: .6rem; }
+            .history-card h2, .history-card #chatList { flex: 1 1 100%; }
+            .history-card #newChatBtn, .history-card #selectBtn { flex: 1 1 0; width: auto; min-width: 0; padding-left: .8rem; padding-right: .8rem; }
+            .history-card #selectActions { flex: 1 1 100%; display: flex; flex-direction: row; gap: .6rem; }
+            .history-card #selectActions .btn { flex: 1 1 0; width: auto; min-width: 0; padding-left: .8rem; padding-right: .8rem; }
+        }
     </style>
 </head>
 <body>
