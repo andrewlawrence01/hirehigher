@@ -549,5 +549,63 @@ document.addEventListener("DOMContentLoaded", () => {
     document.title = originalTitle;
   });
 
+  /* ---------- floating "see your resume" / "back to editing" button ---------- */
+  // Only used when the layout is stacked (mobile): the preview sits below the form.
+
+  const jumpBtn = document.createElement("button");
+  jumpBtn.type = "button";
+  jumpBtn.id = "jumpBtn";
+  jumpBtn.hidden = true;
+  document.body.appendChild(jumpBtn);
+
+  let edited = false; // true once the person has typed since they last looked at the preview
+
+  const isStacked = () =>
+    preview.getBoundingClientRect().top >= form.getBoundingClientRect().bottom - 1;
+
+  const previewInView = () => {
+    const r = preview.getBoundingClientRect();
+    return r.top < window.innerHeight * 0.5 && r.bottom > 0;
+  };
+
+  function setMode(mode) {
+    if (jumpBtn.dataset.mode !== mode) {
+      jumpBtn.dataset.mode = mode;
+      jumpBtn.textContent =
+        mode === "back" ? "Back to editing \u2191" : "Click me to see your resume \u2193";
+    }
+
+    jumpBtn.hidden = false;
+  }
+
+  function refreshJump() {
+    if (!isStacked()) {
+      jumpBtn.hidden = true;
+    } else if (previewInView()) {
+      setMode("back");
+    } else if (edited) {
+      setMode("see");
+    } else {
+      jumpBtn.hidden = true;
+    }
+  }
+
+  form.addEventListener("input", () => {
+    edited = true;
+    refreshJump();
+  });
+
+  window.addEventListener("scroll", refreshJump, { passive: true });
+  window.addEventListener("resize", refreshJump);
+
+  jumpBtn.addEventListener("click", () => {
+    if (jumpBtn.dataset.mode === "back") {
+      form.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      edited = false;
+      preview.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
   update();
 });
