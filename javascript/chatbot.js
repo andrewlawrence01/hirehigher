@@ -64,6 +64,35 @@ function parseCoachReply(raw) {
     }
 }
 
+// ---------- start screen ----------
+const introCard = document.getElementById("introCard");
+const chatCard = document.getElementById("chatCard");
+const introFaces = document.getElementById("introFaces");
+const startBtn = document.getElementById("startBtn");
+
+// what each face means (matches how the coach scores answers)
+const FACE_MEANINGS = {
+    1: "Off-topic or very weak answer",
+    2: "Weak, vague, or missing details",
+    3: "Acceptable, but could be stronger",
+    4: "Clear and specific, with good detail",
+    5: "Excellent: relevant, specific, and backed by a real example",
+};
+
+// draw the scale using the same face rows the chat uses
+for (let score = 1; score <= 5; score++) {
+    introFaces.appendChild(createReactionEl(score, FACE_MEANINGS[score]));
+}
+
+// swap the start screen for the chat
+function showChat() {
+    introCard.hidden = true;
+    chatCard.hidden = false;
+    input.focus();
+}
+
+startBtn.addEventListener("click", showChat);
+
 // ---------- past chats ----------
 function renderSaved(msgs) {
     const frag = document.createDocumentFragment();
@@ -166,6 +195,7 @@ deleteSelectedBtn.addEventListener("click", handleDeleteSelected);
 
 // ---------- opening chats ----------
 async function openPastChat(id) {
+    showChat(); // opening a past chat skips the start screen
     const msgs = await window.openChat(id); // also restores the AI's memory
     activeChat = id;
     log.innerHTML = "";
@@ -175,6 +205,7 @@ async function openPastChat(id) {
 }
 
 document.getElementById("newChatBtn").addEventListener("click", () => {
+    showChat(); // starting a new chat skips the start screen
     window.newChat();
     activeChat = null;
     log.innerHTML = "";
