@@ -2880,3 +2880,81 @@ main .welcome h2 {
     margin: 0 0 20px;
     transition: color 0.2s ease;
 }
+
+/* Theme page heading */
+main > h1 {
+    color: var(--heading-color);
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    padding: 5px;
+    margin: 0 0 20px;
+    box-sizing: border-box;
+    transition: color 0.2s ease;
+}
+
+/* Profile page heading */
+main.profile-page > h1 {
+    color: var(--heading-color);
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    padding: 5px;
+    margin: 0 0 20px;
+    box-sizing: border-box;
+    transition: color 0.2s ease;
+}
+
+/* Help & Feedback page heading */
+main .welcome h1 {
+    color: var(--heading-color);
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    padding: 5px;
+    margin: 0 0 20px;
+    box-sizing: border-box;
+    transition: color 0.2s ease;
+}
+
+/* Privacy & Security page heading */
+main.privacy-page .welcome h1 {
+    color: var(--heading-color);
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    padding: 5px;
+    margin: 0 0 20px;
+    box-sizing: border-box;
+    transition: color 0.2s ease;
+}
+
+/* Preferences page heading */
+main.preferences-page .welcome h1 {
+    color: var(--heading-color);
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    padding: 5px;
+    margin: 0 0 20px;
+    box-sizing: border-box;
+    transition: color 0.2s ease;
+}
+
+/* About page - Our Mission heading */
+main.about-page .about-section:first-child h2 {
+    color: var(--heading-color);
+    font-size: clamp(2.5rem, 5vw, 3.75rem);
+    font-weight: 800;
+    line-height: 1.2;
+    text-align: center;
+    padding: 5px;
+    margin: 0 0 20px;
+    box-sizing: border-box;
+    transition: color 0.2s ease;
+}
