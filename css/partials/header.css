@@ -5,12 +5,18 @@ header {
     gap: 1rem;
     padding: .75rem 1.25rem;
     border-bottom: 4px solid var(--border-top-color);
-    background: var(--card-background)
+    background: var(--card-background);
+}
 
+header .logo {
+    display: block;
+    max-width: 180px;
+    height: auto;
 }
 
 header nav {
     display: flex;
+    align-items: center;
     flex-wrap: wrap;
     gap: .25rem 1.25rem;
 }
@@ -35,6 +41,10 @@ header nav a:hover {
     font-size: 1.5rem;
     padding: .2rem .7rem;
     cursor: pointer;
+}
+
+#hamburger {
+    display: block;
 }
 
 #menu-backdrop {
@@ -92,8 +102,63 @@ header nav a:hover {
     margin: 0;
 }
 
+/* Desktop: Sign In stays in the main navigation */
+.mobile-signin {
+    display: none;
+}
+
+/* Mobile navigation */
 @media (max-width: 900px) {
-    #hamburger-menu{
-        width: 40%;
+    header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: .75rem;
+    }
+
+    header > a {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    header .logo {
+        max-width: 140px;
+    }
+
+    #hamburger {
+        display: block;
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+    }
+
+    header nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+        display: flex;
+        flex-wrap: nowrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: .25rem;
+    }
+
+    header nav a {
+        font-size: clamp(.65rem, 2.5vw, .9rem);
+        text-align: center;
+        padding: .4rem .1rem;
+    }
+
+    .desktop-home-link,
+    .desktop-signin {
+        display: none;
+    }
+
+    .mobile-signin {
+        display: block;
+    }
+
+    #hamburger-menu {
+        width: min(300px, 85%);
     }
 }
