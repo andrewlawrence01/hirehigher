@@ -191,7 +191,7 @@ input[type=email],
 input[type=tel],
 input[type=month],
 textarea,
-select,
+select,xr
 #search {
     width: 100%;
     padding: .7rem 1rem;
