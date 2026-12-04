@@ -114,7 +114,7 @@ header nav a:hover {
         flex-direction: row;
         align-items: center;
         justify-content: space-between;
-        gap: .5rem;
+        gap: .1rem;
     }
 
     header > a {
