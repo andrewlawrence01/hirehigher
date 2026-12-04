@@ -65,6 +65,25 @@
 }
 
 
+/* ---------- Score change badges (after "Review again") ---------- */
+
+.rv-delta {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.rv-up {
+  color: #16a34a;
+}
+
+.rv-down {
+  color: #dc2626;
+}
+
+
 /* ---------- Suggestion cards ---------- */
 
 .rv-card {
@@ -131,4 +150,11 @@
   display: flex;
   gap: 0.6rem;
   margin-top: 0.7rem;
+}
+
+
+/* ---------- Review again button ---------- */
+
+.rv-again {
+  margin-top: 1.2rem;
 }
