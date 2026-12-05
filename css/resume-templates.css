@@ -1,0 +1,445 @@
+/* ==========================================================================
+   Resume templates
+   --------------------------------------------------------------------------
+   Everything that makes one resume template different from another lives
+   in this file: the real resume (#preview.tpl-NAME) and the little drawing
+   on its picker card (.thumb-NAME). The shared base (paper, spacing, print)
+   stays in style.css.
+
+   To add a template:
+     1. add a line to TEMPLATES in resume.js
+     2. copy one block below and rename it #preview.tpl-NAME
+     3. (optional) copy a .thumb-NAME block so its card has its own drawing
+   ========================================================================== */
+
+#preview h1,
+#preview h2 {
+  font-family: inherit;
+}
+
+/* ---------- Classic: centered name, double rule, black serif headings ---------- */
+#preview.tpl-classic {
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+#preview.tpl-classic .r-head {
+  text-align: center;
+  border-bottom: 3px double var(--accent);
+  padding-bottom: .7rem;
+}
+
+#preview.tpl-classic h1 {
+  font-size: 2.1rem;
+  letter-spacing: .02em;
+}
+
+#preview.tpl-classic h2 {
+  color: #1a1a1a;
+  font-size: .85rem;
+  letter-spacing: .14em;
+  border-bottom: 1px solid #1a1a1a;
+}
+
+/* ---------- Modern: filled color header, bar-marked headings ---------- */
+#preview.tpl-modern {
+  font-family: "Nunito", sans-serif;
+}
+
+#preview.tpl-modern .r-head {
+  background: var(--accent);
+  margin: -2.25rem -2.25rem 0;
+  padding: 1.75rem 2.25rem;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+}
+
+#preview.tpl-modern h1,
+#preview.tpl-modern .r-contact {
+  color: var(--on-accent, #fff);
+}
+
+#preview.tpl-modern h2 {
+  border-bottom: none;
+  border-left: 5px solid var(--accent);
+  padding: .1rem 0 .1rem .6rem;
+  letter-spacing: .1em;
+}
+
+/* ---------- Compact: small and dense, name left, contact right ---------- */
+#preview.tpl-compact {
+  font-family: Tahoma, "Segoe UI", Arial, sans-serif;
+  font-size: .8rem;
+  line-height: 1.35;
+  padding: 1.5rem;
+}
+
+#preview.tpl-compact .r-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: .15rem 1rem;
+  border-bottom: 1px solid #999;
+  padding-bottom: .4rem;
+}
+
+#preview.tpl-compact h1 {
+  font-size: 1.5rem;
+}
+
+#preview.tpl-compact .r-contact {
+  margin: 0 0 0 auto;
+  text-align: right;
+  font-size: .78rem;
+}
+
+#preview.tpl-compact h2 {
+  font-size: .75rem;
+  letter-spacing: .1em;
+  border-bottom: 1px solid #ccc;
+  margin: .8rem 0 .3rem;
+}
+
+#preview.tpl-compact .r-entry {
+  margin-bottom: .4rem;
+}
+
+#preview.tpl-compact ul {
+  padding-left: 1rem;
+}
+
+#preview.tpl-compact li {
+  margin: 0;
+}
+
+/* ---------- Minimal: airy, thin, no lines, tiny spaced headings ---------- */
+#preview.tpl-minimal {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  line-height: 1.6;
+  padding: 2.75rem;
+}
+
+#preview.tpl-minimal .r-head {
+  text-align: left;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+#preview.tpl-minimal h1 {
+  color: #111;
+  font-size: 2.6rem;
+  font-weight: 300;
+  letter-spacing: -.02em;
+  line-height: 1.1;
+}
+
+#preview.tpl-minimal h1::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-top: .8rem;
+  background: var(--accent);
+}
+
+#preview.tpl-minimal .r-contact {
+  color: #777;
+  font-size: .8rem;
+  margin-top: .7rem;
+}
+
+#preview.tpl-minimal h2 {
+  font-size: .68rem;
+  letter-spacing: .28em;
+  border-bottom: none;
+  padding: 0;
+  margin: 2rem 0 .7rem;
+}
+
+#preview.tpl-minimal .r-dates {
+  color: #999;
+  font-size: .78rem;
+}
+
+#preview.tpl-minimal .r-sub {
+  color: #777;
+  font-style: normal;
+}
+
+/* ---------- Bold: heavy name, solid color bands for headings ---------- */
+#preview.tpl-bold {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+#preview.tpl-bold .r-head {
+  border-bottom: none;
+  border-left: 10px solid var(--accent);
+  padding: .1rem 0 .1rem 1rem;
+}
+
+#preview.tpl-bold h1 {
+  color: #111;
+  font-family: "Arial Black", Impact, Arial, sans-serif;
+  font-size: 1.9rem;
+  letter-spacing: .01em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+
+#preview.tpl-bold .r-contact {
+  color: #222;
+  font-weight: 700;
+}
+
+#preview.tpl-bold h2 {
+  background: var(--accent);
+  color: var(--on-accent, #fff);
+  font-family: "Arial Black", Impact, Arial, sans-serif;
+  font-size: .8rem;
+  letter-spacing: .14em;
+  border-bottom: none;
+  padding: .3rem .7rem;
+  margin: 1.3rem 0 .6rem;
+}
+
+#preview.tpl-bold strong {
+  font-weight: 800;
+}
+
+/* ---------- Executive: section titles in a left column ---------- */
+#preview.tpl-executive {
+  font-family: "Palatino Linotype", Palatino, "Book Antiqua", "URW Palladio L", serif;
+  display: grid;
+  grid-template-columns: 6rem 1fr;
+  column-gap: 1.25rem;
+  align-content: start;
+}
+
+#preview.tpl-executive .r-head {
+  grid-column: 1 / -1;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: .8rem;
+  margin-bottom: .6rem;
+}
+
+#preview.tpl-executive h1 {
+  font-size: 2.1rem;
+  font-weight: 400;
+  letter-spacing: .03em;
+}
+
+#preview.tpl-executive .r-contact {
+  font-style: italic;
+}
+
+#preview.tpl-executive h2 {
+  grid-column: 1;
+  align-self: start;
+  font-size: .72rem;
+  letter-spacing: .12em;
+  border-bottom: none;
+  padding: 0;
+  margin: .2rem 0 0;
+}
+
+#preview.tpl-executive>.r-entry,
+#preview.tpl-executive>p:not(:only-child) {
+  grid-column: 2;
+}
+
+#preview.tpl-executive>p:not(:only-child) {
+  margin: 0 0 .9rem;
+}
+
+#preview.tpl-executive>.r-entry {
+  margin-bottom: .9rem;
+}
+
+/* the "Your resume preview will appear here." message */
+#preview.tpl-executive>p:only-child {
+  grid-column: 1 / -1;
+}
+
+@media screen and (max-width: 560px) {
+  #preview.tpl-executive {
+    grid-template-columns: 4.5rem 1fr;
+    column-gap: .75rem;
+    padding: 1.25rem;
+  }
+
+  #preview.tpl-executive h2 {
+    font-size: .6rem;
+    letter-spacing: .06em;
+  }
+}
+
+/* Full-width header blocks lose their pull-out margin on paper */
+@media print {
+  #preview.tpl-modern .r-head {
+    margin: 0;
+    border-radius: 0;
+  }
+}
+
+
+/* ==========================================================================
+   Template picker cards: the little drawing for each template
+   (base card + .t-* pieces are in style.css)
+   ========================================================================== */
+
+/* Only Compact's drawing shows 5 sections; the others show 3 */
+.tpl-thumb .t-sec:nth-child(n+5) {
+  display: none;
+}
+
+/* Classic: centered header, double rule, headings with a hairline */
+.thumb-classic .t-head {
+  align-items: center;
+  border-bottom: 3px double var(--thumb-accent, #0e3a60);
+}
+
+.thumb-classic .t-name {
+  width: 50%;
+}
+
+.thumb-classic .t-sub {
+  width: 65%;
+}
+
+.thumb-classic .t-h {
+  width: 100%;
+  height: 6px;
+  border-radius: 0;
+  background:
+    linear-gradient(to right, #222 0 35%, transparent 35%) top / 100% 3px no-repeat,
+    linear-gradient(#222, #222) bottom / 100% 1px no-repeat;
+}
+
+/* Modern: filled header block */
+.thumb-modern .t-head {
+  margin: -8px -8px 2px;
+  padding: 10px 8px;
+  background: var(--thumb-accent, #0e3a60);
+  border-bottom: 0;
+}
+
+.thumb-modern .t-name,
+.thumb-modern .t-sub {
+  background: #fff;
+}
+
+/* Compact: name left, contact right, tight spacing, 5 sections */
+.thumb-compact {
+  gap: 3px;
+  padding: 6px;
+}
+
+.thumb-compact .t-head {
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-bottom: 3px;
+  border-bottom: 1px solid #aab2ba;
+}
+
+.thumb-compact .t-name {
+  width: 38%;
+}
+
+.thumb-compact .t-sub {
+  width: 34%;
+}
+
+.thumb-compact .t-sec:nth-child(n+5) {
+  display: flex;
+}
+
+.thumb-compact .t-sec {
+  gap: 2px;
+}
+
+.thumb-compact .t-h {
+  height: 3px;
+  width: 28%;
+}
+
+.thumb-compact .t-l {
+  height: 2px;
+}
+
+/* Minimal: lots of air, no rules, tiny headings */
+.thumb-minimal {
+  gap: 9px;
+  padding: 10px 9px;
+}
+
+.thumb-minimal .t-head {
+  align-items: flex-start;
+  gap: 4px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.thumb-minimal .t-name {
+  height: 9px;
+  width: 55%;
+  background: #1a1a1a;
+}
+
+.thumb-minimal .t-sub {
+  height: 2px;
+  width: 45%;
+}
+
+.thumb-minimal .t-sec {
+  gap: 4px;
+}
+
+.thumb-minimal .t-h {
+  height: 2px;
+  width: 18%;
+}
+
+.thumb-minimal .t-l {
+  height: 2px;
+}
+
+/* Bold: heavy name with a side bar, solid heading bands */
+.thumb-bold .t-head {
+  padding: 0 0 0 5px;
+  border-bottom: 0;
+  border-left: 5px solid var(--thumb-accent, #0e3a60);
+}
+
+.thumb-bold .t-name {
+  height: 9px;
+  width: 75%;
+  background: #111;
+}
+
+.thumb-bold .t-h {
+  width: 100%;
+  height: 6px;
+  border-radius: 0;
+}
+
+/* Executive: headings in a left column, details on the right */
+.thumb-executive .t-sec {
+  display: grid;
+  grid-template-columns: 26% 1fr;
+  column-gap: 5px;
+  row-gap: 3px;
+  align-content: start;
+}
+
+.thumb-executive .t-h {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+  align-self: start;
+  width: 100%;
+  margin-top: 1px;
+}
+
+.thumb-executive .t-l {
+  grid-column: 2;
+}

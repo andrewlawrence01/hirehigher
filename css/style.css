@@ -1416,54 +1416,6 @@ main>form:has(input[name="theme"]) button[type="submit"]:active {
     font-size: 1rem;
 }
 
-/* ---------- Resume style: Modern ---------- */
-#preview.tpl-modern .r-head {
-    background: var(--accent);
-    margin: -2.25rem -2.25rem 0;
-    padding: 1.75rem 2.25rem;
-    border-bottom: none;
-    border-radius: 6px 6px 0 0;
-}
-
-#preview.tpl-modern h1,
-#preview.tpl-modern .r-contact {
-    color: #fff;
-}
-
-#preview.tpl-modern h2 {
-    border-bottom: none;
-    border-left: 5px solid var(--accent);
-    padding: .1rem 0 .1rem .6rem;
-    letter-spacing: .1em;
-}
-
-/* ---------- Resume style: Compact ---------- */
-#preview.tpl-compact {
-    font-size: .85rem;
-    line-height: 1.35;
-    padding: 1.5rem;
-}
-
-#preview.tpl-compact h1 {
-    font-size: 1.6rem;
-}
-
-#preview.tpl-compact h2 {
-    margin: .8rem 0 .35rem;
-    font-size: .85rem;
-}
-
-#preview.tpl-compact .r-entry {
-    margin-bottom: .45rem;
-}
-
-@media print {
-    #preview.tpl-modern .r-head {
-        margin: 0;
-        border-radius: 0;
-    }
-}
-
 .signin-prompt {
     display: flex;
     flex-direction: column;
@@ -3080,24 +3032,102 @@ input[type=month] {
   cursor: pointer;
 }
 
-/* Each template has its own font */
-#preview h1,
-#preview h2 {
-  font-family: inherit;
+/* ---------- Template picker cards ---------- */
+.template-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: .75rem;
+  margin-top: .4rem;
 }
 
-#preview.tpl-classic {
-  font-family: Georgia, "Times New Roman", serif;
+.tpl-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .5rem;
+  padding: .6rem;
+  background: var(--card-background);
+  border: 3px solid var(--card-border);
+  border-radius: 14px;
+  color: var(--text-color);
+  font: 700 .95rem var(--font-body);
+  cursor: pointer;
+  transition: transform .15s, border-color .15s;
 }
 
-#preview.tpl-modern {
-  font-family: "Nunito", sans-serif;
+.tpl-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-color);
 }
 
-#preview.tpl-compact {
-  font-family: "Times New Roman", Times, serif;
+.tpl-card:focus-visible {
+  outline: 3px solid var(--secondary-color);
+  outline-offset: 2px;
 }
 
-#preview.tpl-minimal {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+.tpl-card.selected {
+  border-color: var(--secondary-color);
+}
+
+.tpl-card.selected .tpl-name::before {
+  content: "✓ ";
+}
+
+/* The little paper drawing inside each card */
+.tpl-thumb {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  aspect-ratio: 8.5 / 11;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, .15);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.t-head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--thumb-accent, #0e3a60);
+}
+
+.t-name {
+  height: 7px;
+  width: 60%;
+  background: var(--thumb-accent, #0e3a60);
+  border-radius: 2px;
+}
+
+.t-sub {
+  height: 3px;
+  width: 80%;
+  background: #c5ccd3;
+  border-radius: 2px;
+}
+
+.t-sec {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.t-h {
+  height: 4px;
+  width: 35%;
+  background: var(--thumb-accent, #0e3a60);
+  border-radius: 2px;
+}
+
+.t-l {
+  height: 3px;
+  background: #d5dbe1;
+  border-radius: 2px;
+}
+
+.t-short {
+  width: 70%;
 }
