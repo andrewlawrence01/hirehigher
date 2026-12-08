@@ -156,7 +156,7 @@ async function generateTitle(id, userText, reply) {
     const title = result.response.text().trim().replace(/^["']|["'.]$/g, "").slice(0, 40);
     if (title) renameInIndex(id, title);
   } catch (e) {
-    console.error("Title failed", e); // the chat keeps its first-message name instead
+    console.error("Title failed", e); // stays "New chat" and tries again next message
   }
 }
 
