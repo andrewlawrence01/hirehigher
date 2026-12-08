@@ -64,6 +64,16 @@ function parseCoachReply(raw) {
     }
 }
 
+// shrink a button's font until its text fits on one line
+function fitText(btn) {
+    btn.style.fontSize = ""; // start from the normal size
+    let size = parseFloat(getComputedStyle(btn).fontSize);
+    while (btn.scrollWidth > btn.clientWidth && size > 10) {
+        size -= 0.5;
+        btn.style.fontSize = size + "px";
+    }
+}
+
 // ---------- start screen ----------
 const introCard = document.getElementById("introCard");
 const chatCard = document.getElementById("chatCard");
@@ -80,6 +90,7 @@ function showChat() {
     introCard.hidden = true;
     chatCard.hidden = false;
     input.focus();
+    refreshChatList(); // refit titles now that the layout may have changed
 }
 
 startBtn.addEventListener("click", showChat);
@@ -154,6 +165,7 @@ function refreshChatList() {
             row.append(btn);
         }
         list.appendChild(row);
+        fitText(btn); // must be on the page before it can be measured
     }
 }
 
@@ -216,7 +228,7 @@ async function handleSend() {
     addMessage(text, "you");
     sendBtn.disabled = true;
     const thinking = addMessage("Thinking...", "coach");
-    thinking.classList.add("thinking");  
+    thinking.classList.add("thinking"); // pulses while waiting (if the CSS is added)
 
     const raw = await window.sendMessage(text);
     const { score, tip, reply } = parseCoachReply(raw);
@@ -243,3 +255,5 @@ input.addEventListener("keydown", (e) => {
 
 addMessage("Hi! I'm your interview coach. What job are you interviewing for?", "coach");
 window.addEventListener("load", refreshChatList);
+window.addEventListener("chats-updated", refreshChatList); // redraw when the AI names a chat
+window.addEventListener("resize", refreshChatList);        // refit titles when the window changes size
