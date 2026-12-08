@@ -102,6 +102,15 @@ const model = getGenerativeModel(ai, {
     },
 });
 
+// Writes short names for chats (plain text, not JSON)
+const titleModel = getGenerativeModel(ai, {
+  model: "gemini-3.5-flash-lite",
+  systemInstruction: `You name chat conversations. Reply with ONLY a short title,
+  2-5 words, Title Case, no quotes, no ending punctuation.
+  Example: "Nurse Interview Practice" or "Barista Job Prep".`,
+  generationConfig: { maxOutputTokens: 300 }, // room for the model's thinking + the title
+});
+
 let chat = model.startChat();
 
 // ---------- SAVING CHATS ----------
@@ -123,6 +132,34 @@ function addToIndex(id, title) {
   } catch (e) {}
 }
 
+// Changes a chat's name in the list and tells the page to redraw it
+function renameInIndex(id, title) {
+  try {
+    const list = getIndex();
+    const item = list.find(c => c.id === id);
+    if (!item) return;
+    item.title = title;
+    item.named = true; // AI has named it, so stop asking
+    localStorage.setItem("chatIndex", JSON.stringify(list));
+    window.dispatchEvent(new Event("chats-updated"));
+  } catch (e) {}
+}
+
+// Asks the AI for a short title based on the first exchange
+async function generateTitle(id, userText, reply) {
+  try {
+    let coachText = reply;
+    try { coachText = JSON.parse(reply).reply || reply; } catch {}
+    const result = await titleModel.generateContent(
+      `Name this interview practice chat.\nUser: ${userText}\nCoach: ${coachText}`
+    );
+    const title = result.response.text().trim().replace(/^["']|["'.]$/g, "").slice(0, 40);
+    if (title) renameInIndex(id, title);
+  } catch (e) {
+    console.error("Title failed", e); // the chat keeps its first-message name instead
+  }
+}
+
 async function saveMessage(role, text) {
   try {
     await addDoc(collection(db, "chats", chatId, "messages"), {
@@ -137,12 +174,16 @@ async function saveMessage(role, text) {
 
 async function sendMessage(text) {
   const userText = text.slice(0, 2000);
-  addToIndex(chatId, userText);
+  const id = chatId;                                  // remember which chat this is
+  const entry = getIndex().find(c => c.id === id);
+  const needsTitle = !entry || !entry.named;          // keep trying until the AI names it
+  addToIndex(id, "New chat");                         // placeholder until the AI names it
   saveMessage("user", userText);
   try {
     const result = await chat.sendMessage(userText);
     const reply = result.response.text();
     saveMessage("model", reply);
+    if (needsTitle) generateTitle(id, userText, reply); // no await, so the reply isn't delayed
     return reply;
   } catch (e) {
     console.error(e);

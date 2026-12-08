@@ -49,6 +49,30 @@
             .history-card #selectActions { flex: 1 1 100%; display: flex; flex-direction: row; gap: .6rem; }
             .history-card #selectActions .btn { flex: 1 1 0; width: auto; min-width: 0; padding-left: .8rem; padding-right: .8rem; }
         }
+
+
+        @keyframes slide-up {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: none; }
+        }
+        .msg { animation: slide-up .25s ease-out; }
+
+
+        @keyframes pop {
+            from { transform: scale(0); }
+            to   { transform: scale(1); }
+        }
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(0); }
+            25% { transform: rotate(-12deg); }
+            75% { transform: rotate(12deg); }
+        }
+        .chat-log .reaction { animation: slide-up .3s ease-out; }
+        .chat-log .reaction-face { display: inline-block; animation: pop .4s cubic-bezier(.34, 1.56, .64, 1); }
+        .chat-log .reaction.r5 .reaction-face { animation: pop .4s cubic-bezier(.34, 1.56, .64, 1), wiggle .5s .4s ease-in-out 2; }
+    
+        @keyframes pulse { 50% { opacity: .45; } }
+        .msg.thinking { animation: slide-up .25s ease-out, pulse 1.2s ease-in-out .25s infinite; }
     </style>
 </head>
 <body>

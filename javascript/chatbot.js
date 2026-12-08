@@ -216,11 +216,13 @@ async function handleSend() {
     addMessage(text, "you");
     sendBtn.disabled = true;
     const thinking = addMessage("Thinking...", "coach");
+    thinking.classList.add("thinking");  
 
     const raw = await window.sendMessage(text);
     const { score, tip, reply } = parseCoachReply(raw);
 
     thinking.textContent = reply;
+    thinking.classList.remove("thinking");
     addReaction(thinking, score, tip);
 
     sendBtn.disabled = false;
