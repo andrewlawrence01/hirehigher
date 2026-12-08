@@ -1,4 +1,3 @@
-
 header {
     display: flex;
     align-items: center;
@@ -111,69 +110,84 @@ header nav a:hover {
     display: none;
 }
 
+
 /* Mobile navigation */
 @media (max-width: 900px) {
     #header-placeholder header {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        grid-template-rows: auto auto;
+        display: flex;
+        flex-direction: row;
         align-items: center;
-        column-gap: 12px;
-        row-gap: 10px;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: clamp(3px, 1vw, 10px);
         width: 100%;
+        padding: 0.6rem clamp(6px, 2vw, 16px);
+        box-sizing: border-box;
     }
 
+    /* Logo stays on the far left */
     #header-placeholder header > a {
-        grid-column: 1;
-        grid-row: 1;
+        flex: 0 1 auto;
         min-width: 0;
     }
 
     #header-placeholder header .logo {
-        width: 110px;
-        max-width: 100%;
-    }
-
-    #header-placeholder header #hamburger {
         display: block;
-        visibility: visible;
-        opacity: 1;
-        grid-column: 2;
-        grid-row: 1;
-        justify-self: end;
-        position: relative;
-        z-index: 12;
+        width: clamp(55px, 17vw, 110px);
+        max-width: 100%;
+        height: auto;
     }
 
+    /* Navigation stays between the logo and hamburger */
     #header-placeholder header nav {
-        grid-column: 1 / -1;
-        grid-row: 2;
         display: flex;
-        justify-content: space-between;
+        flex: 1 1 auto;
         align-items: center;
+        justify-content: space-evenly;
         flex-wrap: nowrap;
-        width: 100%;
         min-width: 0;
         margin: 0;
         padding: 0;
-        gap: 4px;
+        gap: clamp(2px, 1vw, 8px);
+        transform: translateX(clamp(-8px, -1.5vw, -4px));
     }
 
     #header-placeholder header nav a {
         flex: 1 1 0;
         min-width: 0;
+        padding: 0.35rem 0.05rem;
         text-align: center;
         white-space: normal;
-        font-size: clamp(.65rem, 2.5vw, .85rem);
-        padding: .4rem .1rem;
+        overflow-wrap: break-word;
+        font-size: clamp(0.5rem, 2.2vw, 0.85rem);
+        line-height: 1.15;
     }
 
+    /* Hide Home and desktop Sign In from the main navigation */
     #header-placeholder header .desktop-home-link,
     #header-placeholder header .desktop-signin {
         display: none;
     }
 
+    /* Keep Sign In inside the hamburger menu */
     #header-placeholder header .mobile-signin {
         display: block;
     }
+
+    /* Hamburger stays on the far right */
+    #header-placeholder header #hamburger {
+        display: block;
+        flex: 0 0 auto;
+        visibility: visible;
+        opacity: 1;
+        position: relative;
+        z-index: 12;
+        padding: 0.2rem 0.5rem;
+        font-size: clamp(1.1rem, 4vw, 1.5rem);
+    }
+}
+
+/* Keep the open menu above the hamburger and backdrop */
+#hamburger-menu {
+    z-index: 13;
 }
