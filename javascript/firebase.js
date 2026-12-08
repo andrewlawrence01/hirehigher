@@ -108,7 +108,7 @@ const titleModel = getGenerativeModel(ai, {
   systemInstruction: `You name chat conversations. Reply with ONLY a short title,
   2-5 words, Title Case, no quotes, no ending punctuation.
   Example: "Nurse Interview Practice" or "Barista Job Prep".`,
-  generationConfig: { maxOutputTokens: 60 },
+  generationConfig: { maxOutputTokens: 300 }, // room for the model's thinking + the title
 });
 
 let chat = model.startChat();
@@ -139,6 +139,7 @@ function renameInIndex(id, title) {
     const item = list.find(c => c.id === id);
     if (!item) return;
     item.title = title;
+    item.named = true; // AI has named it, so stop asking
     localStorage.setItem("chatIndex", JSON.stringify(list));
     window.dispatchEvent(new Event("chats-updated"));
   } catch (e) {}
@@ -174,14 +175,15 @@ async function saveMessage(role, text) {
 async function sendMessage(text) {
   const userText = text.slice(0, 2000);
   const id = chatId;                                  // remember which chat this is
-  const isFirst = !getIndex().some(c => c.id === id); // is this a brand-new chat?
-  addToIndex(id, userText);
+  const entry = getIndex().find(c => c.id === id);
+  const needsTitle = !entry || !entry.named;          // keep trying until the AI names it
+  addToIndex(id, "New chat");                         // placeholder until the AI names it
   saveMessage("user", userText);
   try {
     const result = await chat.sendMessage(userText);
     const reply = result.response.text();
     saveMessage("model", reply);
-    if (isFirst) generateTitle(id, userText, reply);  // no await, so the reply isn't delayed
+    if (needsTitle) generateTitle(id, userText, reply); // no await, so the reply isn't delayed
     return reply;
   } catch (e) {
     console.error(e);
