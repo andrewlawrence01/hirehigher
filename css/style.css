@@ -1,6 +1,7 @@
 /* Single stylesheet: replaces the old @imports of footer.css, header.css and jobposting.css */
 @import url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap");
-@import "../partials/footer.css";
+@import "./partials/header.css";
+@import "./partials/footer.css";
 
 * {
     box-sizing: border-box;
@@ -3130,4 +3131,193 @@ input[type=month] {
 
 .t-short {
   width: 70%;
+}
+
+
+/* =========================================
+   SIGN IN PAGE
+========================================= */
+
+.auth-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 50px 20px;
+    color: var(--text-color);
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 520px;
+    box-sizing: border-box;
+    padding: 40px;
+    border: 3px solid var(--border-top-color);
+    border-radius: 24px;
+    background-color: var(--card-background);
+    color: var(--text-color);
+    box-shadow: 0 6px 0 var(--border-top-color);
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.auth-header h1 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    color: var(--primary-color);
+}
+
+.auth-header p {
+    margin: 0;
+    line-height: 1.6;
+    color: var(--text-color);
+}
+
+#email-signin-form {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+}
+
+#email-signin-form label {
+    margin-top: 8px;
+    color: var(--primary-color);
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: var(--primary-color);
+    text-underline-offset: 4px;
+}
+
+#email-signin-form input[type="email"],
+#email-signin-form input[type="password"] {
+    display: block;
+    width: 100%;
+    min-height: 56px;
+    box-sizing: border-box;
+    padding: 14px 20px;
+    border: 2px solid var(--primary-color);
+    border-radius: 16px;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+#email-signin-form input::placeholder {
+    color: var(--gray-color);
+    opacity: 1;
+}
+
+#email-signin-form input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px var(--primary-color);
+}
+
+.auth-submit,
+.google-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 56px;
+    box-sizing: border-box;
+    margin-top: 16px;
+    padding: 14px 20px;
+    border: 3px solid var(--border-top-color);
+    border-radius: 40px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 0 var(--border-top-color);
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                background-color 0.2s ease;
+}
+
+.auth-submit {
+    background-color: var(--primary-color);
+    color: var(--button-text-color, #ffffff);
+}
+
+.google-btn {
+    background-color: var(--card-background);
+    color: var(--text-color);
+}
+
+.auth-submit:hover,
+.google-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 var(--border-top-color);
+}
+
+.auth-submit:active,
+.google-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 var(--border-top-color);
+}
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0 5px;
+    color: var(--text-color);
+}
+
+.auth-divider::before,
+.auth-divider::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background-color: var(--border-top-color);
+}
+
+.auth-divider span {
+    font-weight: 700;
+}
+
+.auth-note {
+    margin: 15px 0;
+    text-align: center;
+    font-size: .9rem;
+    line-height: 1.5;
+    color: var(--text-color);
+}
+
+.auth-footer {
+    margin: 25px 0 0;
+    text-align: center;
+    color: var(--text-color);
+}
+
+.auth-footer a {
+    color: var(--primary-color);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.auth-footer a:hover {
+    text-decoration: none;
+}
+
+/* Mobile Sign In Page */
+@media (max-width: 600px) {
+    .auth-page {
+        padding: 30px 15px;
+    }
+
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+    .auth-header h1 {
+        font-size: 1.6rem;
+    }
 }

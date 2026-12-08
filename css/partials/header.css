@@ -1,3 +1,4 @@
+
 header {
     display: flex;
     align-items: center;
@@ -6,6 +7,7 @@ header {
     padding: .75rem 1.25rem;
     border-bottom: 4px solid var(--border-top-color);
     background: var(--card-background);
+    box-sizing: border-box;
 }
 
 header .logo {
@@ -45,6 +47,7 @@ header nav a:hover {
 
 #hamburger {
     display: block;
+    flex: 0 0 auto;
 }
 
 #menu-backdrop {
@@ -77,6 +80,7 @@ header nav a:hover {
     transform: translateX(100%);
     transition: transform .25s;
     z-index: 11;
+    box-sizing: border-box;
 }
 
 #hamburger-menu.open {
@@ -102,63 +106,74 @@ header nav a:hover {
     margin: 0;
 }
 
-/* Desktop: Sign In stays in the main navigation */
+/* Desktop navigation */
 .mobile-signin {
     display: none;
 }
 
 /* Mobile navigation */
 @media (max-width: 900px) {
-    header {
-        display: flex;
-        flex-direction: row;
+    #header-placeholder header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: auto auto;
         align-items: center;
-        justify-content: space-between;
-        gap: .1rem;
+        column-gap: 12px;
+        row-gap: 10px;
+        width: 100%;
     }
 
-    header > a {
-        flex: 0 0 auto;
+    #header-placeholder header > a {
+        grid-column: 1;
+        grid-row: 1;
+        min-width: 0;
     }
 
-    header .logo {
-        max-width: 110px;
+    #header-placeholder header .logo {
+        width: 110px;
+        max-width: 100%;
     }
 
-    header nav {
+    #header-placeholder header #hamburger {
+        display: block;
+        visibility: visible;
+        opacity: 1;
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        position: relative;
+        z-index: 12;
+    }
+
+    #header-placeholder header nav {
+        grid-column: 1 / -1;
+        grid-row: 2;
         display: flex;
-        flex: 1 1 auto;
-        justify-content: center;
+        justify-content: space-between;
         align-items: center;
         flex-wrap: nowrap;
-        gap: clamp(.25rem, 1.5vw, .75rem);
+        width: 100%;
         min-width: 0;
-        padding-left: .15rem;
-        padding-right: .75rem;
+        margin: 0;
+        padding: 0;
+        gap: 4px;
     }
 
-    header nav a {
-        white-space: nowrap;
+    #header-placeholder header nav a {
+        flex: 1 1 0;
+        min-width: 0;
         text-align: center;
-        font-size: clamp(0.5rem, 0.55rem, 0.6rem);
+        white-space: normal;
+        font-size: clamp(.65rem, 2.5vw, .85rem);
         padding: .4rem .1rem;
     }
 
-    .desktop-home-link,
-    .desktop-signin {
+    #header-placeholder header .desktop-home-link,
+    #header-placeholder header .desktop-signin {
         display: none;
     }
 
-    .mobile-signin {
+    #header-placeholder header .mobile-signin {
         display: block;
-    }
-
-    #hamburger {
-        display: block;
-        flex: 0 0 auto;
-    }
-
-    #hamburger-menu {
-        width: min(300px, 85%);
     }
 }
