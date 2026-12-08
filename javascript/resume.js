@@ -15,14 +15,16 @@ const OLD_ACCENTS = {
 
 /* ---------- templates ----------
    The Template dropdown is built from this list. A template's whole look,
-   including its font, lives in style.css under "#preview.tpl-NAME".
-   To add one: add a line here, then add its rules in style.css. */
+   including its font, lives in resume-templates.css under "#preview.tpl-NAME".
+   To add one: add a line here, then add its rules in resume-templates.css. */
 
 const TEMPLATES = {
   classic: "Classic",
   modern: "Modern",
   compact: "Compact",
   minimal: "Minimal",
+  bold: "Bold",
+  executive: "Executive",
 };
 
 /* ---------- resume types ----------
@@ -35,7 +37,7 @@ const PRESETS = {
   professional: {
     template: "classic",
     hint: "Summary, Experience, Skills, then Education. Best if you have work history.",
-    order: ["summary", "jobs", "skills", "schools"],
+    order: ["summary", "jobs", "skills", "projects", "schools"],
     titles: {
       summary: "Summary",
       jobs: "Experience",
@@ -133,6 +135,14 @@ function add(tag, text, parent = preview, cls) {
   return node;
 }
 
+// Dark text on light accent colors, white text on dark ones, so headings never vanish
+function readableOn(hex) {
+  const n = parseInt(hex.slice(1), 16);
+  const brightness = (299 * (n >> 16) + 587 * ((n >> 8) & 255) + 114 * (n & 255)) / 1000;
+
+  return brightness > 160 ? "#111111" : "#ffffff";
+}
+
 const lines = (text) =>
   text.split("\n")
     .map((l) => l.replace(/^\s*[-•*]\s*/, "").trim())
@@ -171,7 +181,9 @@ function dateRange(item) {
 function applyPreset(id, reset) {
   const p = PRESETS[id] || PRESETS.professional;
 
-  el("presetHint").textContent = p.hint;
+  const hint = el("presetHint"); // the Resume type dropdown was removed from the page
+
+  if (hint) hint.textContent = p.hint;
 
   SECTIONS.forEach((s) => {
     const used = p.order.includes(s);
@@ -344,7 +356,10 @@ function render(v) {
   preview.replaceChildren();
 
   // Use the custom color selected by the user.
-  preview.style.setProperty("--accent", v.accent || DEFAULT_ACCENT);
+  const accent = /^#[0-9a-fA-F]{6}$/.test(v.accent) ? v.accent : DEFAULT_ACCENT;
+
+  preview.style.setProperty("--accent", accent);
+  preview.style.setProperty("--on-accent", readableOn(accent)); // text that sits on top of the accent color
 
   const preset = PRESETS[v.preset] || PRESETS.professional;
   const T = preset.titles;
@@ -476,6 +491,7 @@ function update() {
   const data = collect();
 
   render(data);
+  markTemplate();
 
   try {
     localStorage.setItem(KEY, JSON.stringify(data));
@@ -511,21 +527,57 @@ function migrateOld() {
   }
 }
 
-function fillSelect(id, labels) {
-  el(id).replaceChildren(
-    ...Object.entries(labels).map(([value, label]) => {
-      const opt = document.createElement("option");
+/* ---------- template picker cards ---------- */
 
-      opt.value = value;
-      opt.textContent = label;
+// One clickable card per template, each showing a tiny drawing of its layout.
+// (The look of the drawings is in style.css under ".thumb-NAME".)
+function buildTemplateCards() {
+  el("templatePicker").replaceChildren(
+    ...Object.entries(TEMPLATES).map(([key, label]) => {
+      const card = document.createElement("button");
 
-      return opt;
+      card.type = "button";
+      card.className = "tpl-card";
+      card.dataset.template = key;
+      card.setAttribute("role", "radio");
+
+      const thumb = add("span", "", card, "tpl-thumb thumb-" + key);
+      const head = add("span", "", thumb, "t-head");
+
+      add("span", "", head, "t-name");
+      add("span", "", head, "t-sub");
+
+      for (let i = 0; i < 5; i++) {
+        const sec = add("span", "", thumb, "t-sec");
+
+        add("span", "", sec, "t-h");
+        add("span", "", sec, "t-l");
+        add("span", "", sec, "t-l t-short");
+      }
+
+      add("span", label, card, "tpl-name");
+
+      return card;
     })
   );
 }
 
+// Highlight the chosen card and tint every drawing with the current accent color
+function markTemplate() {
+  const current = el("template").value;
+
+  document.querySelectorAll(".tpl-card").forEach((card) => {
+    const on = card.dataset.template === current;
+
+    card.classList.toggle("selected", on);
+    card.setAttribute("aria-checked", String(on));
+  });
+
+  el("templatePicker").style.setProperty("--thumb-accent", el("accent").value || DEFAULT_ACCENT);
+}
+
 function load() {
-  fillSelect("template", TEMPLATES);
+  buildTemplateCards();
 
   let saved = null;
 
@@ -595,6 +647,16 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   form.addEventListener("input", update);
+
+  // Clicking a template card sets the hidden #template value and redraws the resume
+  el("templatePicker").addEventListener("click", (e) => {
+    const card = e.target.closest(".tpl-card");
+
+    if (!card) return;
+
+    el("template").value = card.dataset.template;
+    el("template").dispatchEvent(new Event("input", { bubbles: true }));
+  });
 
   // Move / remove buttons inside job, school and project entries
   form.addEventListener("click", (e) => {

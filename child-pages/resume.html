@@ -9,6 +9,7 @@
     <script type="module" src="../javascript/AI-resume.js"></script>
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/resume-templates.css">
     <link rel="stylesheet" href="../css/AI-resume.css">
     <script src="../javascript/header.js" defer></script>
     <script src="../javascript/footer.js" defer></script>
@@ -22,31 +23,23 @@
         <main>
             <div class="welcome">
                 <h2>Build your Resume</h2>
-                <p>Pick a resume type, fill in the form, and watch your resume update. Your work saves automatically in
+                <p>Pick a template, fill in the form, and watch your resume update. Your work saves automatically in
                     this browser.</p>
             </div>
 
             <div class="tool">
                 <form class="card" id="resumeForm" onsubmit="return false">
 
-                    <div class="group">
-                        <h3>Resume type</h3>
-                        <div class="field">
-                            <label for="preset">What kind of resume do you need?</label>
-                            <select id="preset">
-                                <option value="professional">Professional</option>
-                                <option value="student">Student / First job</option>
-                                <option value="changer">Career changer</option>
-                            </select>
-                            <p class="hint" id="presetHint"></p>
-                        </div>
-                    </div>
+                    <!-- Resume type is no longer picked on the page, but resume.js still reads this value -->
+                    <input type="hidden" id="preset" value="professional">
 
                     <div class="group">
                         <h3>Look</h3>
                         <div class="field">
-                            <label for="template">Template</label>
-                            <select id="template"></select>
+                            <label id="templateLabel">Template</label>
+                            <div id="templatePicker" class="template-grid" role="radiogroup"
+                                aria-labelledby="templateLabel"></div>
+                            <input type="hidden" id="template" value="classic">
                         </div>
                         <div class="field">
                             <label for="accent">Accent color</label>
