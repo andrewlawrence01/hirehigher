@@ -3267,7 +3267,7 @@ input[type=month] {
     display: flex;
     align-items: center;
     gap: 15px;
-    margin: 25px 0 5px;
+    margin: 3px 0 1px;
     color: var(--text-color);
 }
 
