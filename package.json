@@ -1,0 +1,22 @@
+{
+  "name": "hirehigher",
+  "version": "1.0.0",
+  "description": "https://andrewlawrence01.github.io/hirehigher/",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/andrewlawrence01/hirehigher.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/andrewlawrence01/hirehigher/issues"
+  },
+  "homepage": "https://github.com/andrewlawrence01/hirehigher#readme",
+  "dependencies": {
+    "firebase-admin": "^14.6.0"
+  }
+}

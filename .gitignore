@@ -1,0 +1,9 @@
+# Private Firebase Admin credentials
+private/
+*.pem
+
+# Node dependencies
+node_modules/
+
+# Temporary Firebase Admin script
+set-firebase-claims.cjs
