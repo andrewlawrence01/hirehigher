@@ -24,7 +24,6 @@ const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
 
-// TEMPORARY: Check Firebase custom claims
 window.checkFirebaseClaims = async () => {
     const user = auth.currentUser;
 
@@ -35,7 +34,8 @@ window.checkFirebaseClaims = async () => {
 
     const tokenResult = await user.getIdTokenResult(true);
 
-    console.log("Firebase custom claims:", tokenResult.claims);
+    console.log("Role claim:", tokenResult.claims.role);
+    console.log("All claims:", JSON.stringify(tokenResult.claims, null, 2));
 };
 
 window.signInWithGoogle = async () => {
