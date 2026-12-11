@@ -22,6 +22,24 @@ const app = initializeApp(firebaseConfig);
 
 // ---------- GOOGLE SIGN-IN ----------
 const auth = getAuth(app);
+
+window.checkFirebaseClaims = async () => {
+    const user = auth.currentUser;
+
+    if (!user) {
+        console.log("No Firebase user is signed in.");
+        return;
+    }
+
+    const tokenResult = await user.getIdTokenResult(true);
+
+    console.log("Firebase custom claims:", tokenResult.claims);
+    console.log(
+        "Has authenticated role:",
+        tokenResult.claims.role === "authenticated"
+    );
+};
+
 const googleProvider = new GoogleAuthProvider();
 
 window.signInWithGoogle = async () => {
