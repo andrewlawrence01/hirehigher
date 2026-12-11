@@ -1773,17 +1773,20 @@ html[data-theme="red-black"] .auth-page .signin-prompt p {
 
 .profile-photo-button {
     display: inline-block;
-    padding: 10px 22px;
-    border: 2px solid var(--border-top-color);
-    border-radius: 30px;
-    background: var(--primary-color);
-    color: var(--background-color);
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: var(--primary-color);
+    font-family: inherit;
+    font-size: 1rem;
     font-weight: 700;
+    text-decoration: underline;
     cursor: pointer;
 }
 
 .profile-photo-button:hover {
-    opacity: 0.85;
+    opacity: 0.75;
 }
 
 #remove-profile-photo {
