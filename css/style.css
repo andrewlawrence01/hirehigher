@@ -1792,6 +1792,44 @@ html[data-theme="red-black"] .auth-page .signin-prompt p {
     text-align: center;
 }
 
+/* =========================================
+   PROFILE SAVE BUTTON
+========================================= */
+
+.profile-save-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 26px;
+
+    background: var(--primary-color);
+    color: var(--background-color);
+
+    border: 2px solid var(--border-top-color);
+    border-radius: 30px;
+
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.profile-save-button:hover {
+    filter: brightness(1.12);
+    transform: translateY(-2px);
+}
+
+.profile-save-button:active {
+    transform: translateY(0);
+}
+
+.profile-save-button:disabled {
+    opacity: 0.65;
+    cursor: wait;
+    transform: none;
+}
 
 /* Signed-in user display */
 .user-info {
