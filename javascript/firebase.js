@@ -39,13 +39,19 @@ window.checkFirebaseClaims = async () => {
 };
 
 window.signInWithGoogle = async () => {
-  try {
-    const result = await signInWithPopup(auth, googleProvider);
-    return result.user;
-  } catch (e) {
-    console.error(e.code, e.message);
-    return null;
-  }
+    try {
+        const result = await signInWithPopup(auth, googleProvider);
+
+        // Redirect to the Hire Higher home page after successful sign-in.
+        window.location.href =
+            "https://andrewlawrence01.github.io/hirehigher/";
+
+        return result.user;
+
+    } catch (e) {
+        console.error(e.code, e.message);
+        return null;
+    }
 };
 
 window.signOutUser = () => signOut(auth);
