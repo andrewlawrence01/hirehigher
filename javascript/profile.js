@@ -21,7 +21,7 @@ import { createClient } from
 // ============================================
 
 const SUPABASE_URL =
-    "https://oxxewesgoanhramereqef.supabase.co";
+    "https://oxxewesqoanhramerqef.supabase.co";
 
 const SUPABASE_PUBLISHABLE_KEY =
     "sb_publishable__uQDiyha0ZqotP70FSQp-Q_bKLHOoyq";
